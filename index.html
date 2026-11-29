@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>yasp: self-hosted status pages and uptime monitoring</title>
+<meta name="description" content="yasp checks your services, shows their status on a public or private page, and tells people when something breaks. Open source, one Rust binary on SQLite or Postgres.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="yasp: self-hosted status pages and uptime monitoring">
+<meta property="og:description" content="Monitoring, status pages and incident updates in one open-source binary.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yasp-dev.github.io/">
+<meta property="og:image" content="https://yasp-dev.github.io/assets/shots/status-light.png">
+<link rel="icon" href="assets/favicon-operational.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="yasp home"><img class="lt" src="assets/yasp-light.svg" alt="YASP" width="107" height="26"><img class="dk" src="assets/yasp-dark.svg" alt="" width="107" height="26"></a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#probes">Probes</a>
+      <a href="#compare">Compare</a>
+      <a href="#install">Install</a>
+      <a href="https://yasp.akshit.me">Live demo</a>
+      <a class="btn sm" href="https://github.com/yasp-dev/yasp"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Open source · Apache-2.0 · Self-hosted</span>
+    <h1>Status pages <em>you host</em> yourself</h1>
+    <p class="lead"><b>yasp checks your services, shows their status on a public or private page, and tells people when something breaks.</b> Monitoring, incidents and subscriber updates in one Rust binary, on SQLite or Postgres.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://yasp.akshit.me">Try the live demo</a>
+      <a class="btn" href="#install">Install yasp</a>
+      <a class="btn" href="https://github.com/yasp-dev/yasp"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+    </div>
+    <div class="shot big crop">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>status.example.com</span></div>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/status-dark.png"><img src="assets/shots/status-light.png" alt="A yasp status page: all systems operational, a scheduled maintenance, and components with 90-day uptime bars" width="1280" height="1500"></picture>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>1 binary</b><span>No runtime, no Redis</span></div>
+      <div class="stat"><b>12</b><span>Monitor types</span></div>
+      <div class="stat"><b>9 themes</b><span>In light and dark</span></div>
+      <div class="stat"><b>0 cookies</b><span>On public pages</span></div>
+    </div>
+    <div class="bars" role="img" aria-label="90 days of uptime: mostly operational, with a short outage and a maintenance window"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="d"></i><i class="p"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <p class="kicker">Why yasp</p>
+    <h2>One install instead of three tools</h2>
+    <p class="sub">Uptime monitors check things. Status page products tell people about them. yasp does both, so a failed check can open an incident and reach your subscribers without glue code.</p>
+    <div class="why">
+      <div class="card"><span class="num">01</span><h3>Checks drive the page</h3><p>HTTP, TCP, DNS, ping, certificates, databases, mail servers, processes and cron heartbeats. Flap damping and multi-probe agreement keep false alarms off your page.</p></div>
+      <div class="card" style="--k:var(--w)"><span class="num">02</span><h3>Probes where you need them</h3><p>A small outbound-only binary for other regions and private networks: NetBird, Tailscale, WireGuard or a LAN. No open ports, and private addresses stay blocked until you allow them.</p></div>
+      <div class="card" style="--k:var(--d)"><span class="num">03</span><h3>A page for every audience</h3><p>Public pages, and private ones for customers and partners behind SSO groups, an emailed sign-in link, a shared password or an IP allowlist.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="alt">
+  <div class="wrap">
+    <p class="kicker" style="--k:var(--w)">Features</p>
+    <h2>Everything a status page needs</h2>
+    <div class="feats">
+      <div class="feat"><h3>Status pages</h3><ul>
+        <li>90-day uptime bars and response-time charts</li>
+        <li>Several pages, each with its own domain and automatic HTTPS</li>
+        <li>Nine themes, your own CSS, header and footer</li>
+        <li>Six languages; works without JavaScript</li>
+        <li>Static copy in S3 or R2 that stays up when yasp is down</li>
+      </ul></div>
+      <div class="feat" style="--k:var(--w)"><h3>Monitoring</h3><ul>
+        <li><b>Test now</b>: run any check once, from any probe, before saving</li>
+        <li>Alerts from Prometheus, Grafana, Datadog, New Relic and CloudWatch</li>
+        <li>Other companies' status pages: AWS, Stripe, Slack and more</li>
+        <li>Domain and certificate expiry</li>
+      </ul></div>
+      <div class="feat" style="--k:var(--d)"><h3>Incidents</h3><ul>
+        <li>Timelines, templates, postmortems and recurring maintenance</li>
+        <li>Subscribers by email, push, Slack, Teams or webhook</li>
+        <li>Hold-before-send to take back a mistaken post</li>
+        <li>On-call rotations and escalation for your team</li>
+      </ul></div>
+      <div class="feat" style="--k:var(--p)"><h3>For teams</h3><ul>
+        <li>OpenID Connect, SAML and email sign-in; SCIM</li>
+        <li>Roles from groups and a full audit log</li>
+        <li>REST API, OpenAPI and a Terraform provider</li>
+        <li>High availability on Postgres; signed releases</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <p class="kicker">The dashboard</p>
+    <h2>Built for the person on call</h2>
+    <div class="screens">
+      <figure><div class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/dashboard-dark.png"><img src="assets/shots/dashboard-light.png" alt="Dashboard overview: monitors with sparklines, open incidents, components and probes" loading="lazy"></picture></div><figcaption>Overview: monitors, incidents, components and probes</figcaption></figure>
+      <figure><div class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/monitor-dark.png"><img src="assets/shots/monitor-light.png" alt="A monitor's page: status, uptime, percentiles and a 24-hour response-time chart" loading="lazy"></picture></div><figcaption>A monitor: uptime, percentiles and response times</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="probes" class="alt">
+  <div class="wrap split">
+    <div>
+      <p class="kicker" style="--k:var(--w)">Probes</p>
+      <h2>Check from inside your network</h2>
+      <p class="sub">Add a probe in the dashboard and run one command on any Linux machine. It connects out to yasp, picks up its checks, and reports back.</p>
+      <ul class="list">
+        <li><b>Outbound only.</b> No ports to open, works behind NAT.</li>
+        <li><b>Verified install.</b> Checked against the release's signed checksums.</li>
+        <li><b>Clear errors.</b> It tells you when a name only resolves inside your VPN.</li>
+      </ul>
+    </div>
+    <div class="term" aria-label="Installing a probe">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>home-lab — ssh</span></div>
+<pre><span class="c">$</span> curl -fsSL https://status.example.com/probe/install.sh \
+    | sudo sh -s -- yasp_enr_9f2c…
+Downloading yasp-probe-x86_64-unknown-linux-musl 0.1.1...
+yasp-probe 0.1.1 is running and enrolling with https://status.example.com.
+Logs: journalctl -u yasp-probe -f
+
+<span class="c">$</span> systemctl is-active yasp-probe
+<span class="ok">active</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <p class="kicker" style="--k:var(--d)">Compare</p>
+    <h2>How yasp compares</h2>
+    <p class="sub">Uptime Kuma and Gatus are great monitors; Statuspage is the hosted standard. yasp sits between them.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col" class="us">yasp</th><th scope="col">Uptime Kuma</th><th scope="col">Gatus</th><th scope="col">Atlassian Statuspage</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Self-hosted</th><td class="us y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">Hosted only</td></tr>
+          <tr><th scope="row">Built-in monitoring</th><td class="us y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">Integrations</td></tr>
+          <tr><th scope="row">Checks from several locations</th><td class="us y">Remote probes</td><td class="n">No</td><td class="n">No</td><td class="n">—</td></tr>
+          <tr><th scope="row">Incidents with updates</th><td class="us y">Yes</td><td class="n">A banner</td><td class="n">Announcements</td><td class="y">Yes</td></tr>
+          <tr><th scope="row">Subscribers</th><td class="us y">Email, push, Slack, Teams, webhook</td><td class="n">No</td><td class="n">No</td><td class="y">Email, SMS, Slack, Teams, webhook</td></tr>
+          <tr><th scope="row">Private pages</th><td class="us y">SSO, email link, password, IP</td><td class="n">No</td><td class="n">Whole instance</td><td class="y">Paid plans</td></tr>
+          <tr><th scope="row">Team sign-in</th><td class="us y">OIDC, SAML, SCIM, roles</td><td class="n">One user</td><td class="y">OIDC</td><td class="y">Atlassian SSO</td></tr>
+          <tr><th scope="row">Price</th><td class="us y">Free, Apache-2.0</td><td class="y">Free, MIT</td><td class="y">Free, Apache-2.0</td><td class="n">Paid tiers</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="more">The <a href="https://github.com/yasp-dev/yasp/blob/main/docs/comparison.md">full comparison</a> covers Upptime and Cachet too, monitor types, and when another tool is the better pick.</p>
+  </div>
+</section>
+
+<section id="install" class="alt">
+  <div class="wrap">
+    <p class="kicker">Install</p>
+    <h2>Running in two minutes</h2>
+    <p class="sub">Docker images for amd64 and arm64, static Linux binaries, and Compose files. Every release is signed and ships with SBOMs.</p>
+    <div class="steps">
+      <div class="step"><h3><span>1</span>Make a key</h3><p>yasp encrypts secrets at rest. Back the key up.</p>
+        <div class="term"><pre>docker run --rm ghcr.io/yasp-dev/yasp \
+  keys generate</pre></div></div>
+      <div class="step"><h3><span>2</span>Start it</h3><p>SQLite in a volume; switch to Postgres any time.</p>
+        <div class="term"><pre>docker run -d -p 8080:8080 \
+  -v yasp-data:/data \
+  -e YASP_ENCRYPTION__KEYS='…' \
+  ghcr.io/yasp-dev/yasp</pre></div></div>
+      <div class="step"><h3><span>3</span>Sign in</h3><p>Connect OIDC or SAML, or invite yourself by email.</p>
+        <div class="term"><pre>docker exec yasp yasp admin \
+  invite --email you@example.com \
+  --role admin</pre></div></div>
+    </div>
+    <p class="more">The <a href="https://github.com/yasp-dev/yasp#install">install guide</a> has the full commands, binaries, Compose and configuration.</p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Give your users a page they can trust</h2>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/yasp-dev/yasp#install">Get started</a>
+      <a class="btn" href="https://github.com/yasp-dev/yasp"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Star on GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="lt" src="assets/yasp-light.svg" alt="YASP" width="82" height="20"><img class="dk" src="assets/yasp-dark.svg" alt="" width="82" height="20">
+    <span>Open source under the Apache License 2.0.</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/yasp-dev/yasp">GitHub</a>
+      <a href="https://github.com/yasp-dev/yasp/releases">Releases</a>
+      <a href="https://github.com/yasp-dev/yasp/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/yasp-dev/yasp/blob/main/SECURITY.md">Security</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
