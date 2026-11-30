@@ -139,6 +139,8 @@ code,pre,kbd{font-family:var(--mono)}
 
 /* product shots */
 .gallery{margin-top:56px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+.film{margin:32px auto 0;max-width:1040px;border-radius:var(--r-lg);overflow:hidden;background:#121211;border:1px solid var(--line);box-shadow:var(--shadow)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#121211}
 .shot{margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
 .shot figcaption{padding:14px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .shot figcaption b{color:var(--ink);font-weight:600;margin-right:6px}

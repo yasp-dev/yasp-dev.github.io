@@ -14,7 +14,7 @@
       <p class="lead">yasp watches your services and keeps your users in the loop: uptime monitoring, a status page and incident updates in one Rust binary you host yourself.</p>
       <div class="cta">
         <a class="btn" href="{{ config.extra.demo }}">Try the live demo</a>
-        <a class="link" href="#install">Running in one command</a>
+        <a class="link" href="#video">Watch the 90-second video</a>
       </div>
       <div class="trust">
         <div><b>29 MB</b>memory on our demo server</div>
@@ -32,6 +32,22 @@
         <iframe src="{{ config.extra.demo }}/embed" title="The yasp demo's current status, live"></iframe>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="video">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">See it work</p>
+      <h2>yasp in 90 seconds</h2>
+      <p class="sub">A real outage on a real install: detection, the alert, the status page, recovery, and what you do yourself. Nothing is mocked up; the waits are fast-forwarded and say so on screen.</p>
+    </div>
+    <figure class="film">
+      <video controls preload="none" playsinline poster="{{ get_url(path='video/yasp-in-90-seconds.jpg') }}" width="1920" height="1080">
+        <source src="{{ get_url(path='video/yasp-in-90-seconds.mp4') }}" type="video/mp4">
+        <a href="{{ get_url(path='video/yasp-in-90-seconds.mp4') }}">Download the video (MP4, 8 MB)</a>
+      </video>
+    </figure>
   </div>
 </section>
 
