@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="phead"><div class="wrap">
+  <p class="eyebrow">Releases</p>
+  <h1>Changelog</h1>
+  <p class="lead">Every yasp release: what's new, what changed and what was fixed. Downloads, checksums and signatures are on <a href="{{ config.extra.repo }}/releases">GitHub Releases</a>.</p>
+</div></header>
+<div class="wrap page-body"><div class="prose changes">{{ page.content | safe }}</div></div>
+{% endblock %}

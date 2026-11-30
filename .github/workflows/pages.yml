@@ -1,0 +1,56 @@
+# Builds the site and publishes it to GitHub Pages. The docs and changelog come from the
+# yasp repository at build time (scripts/sync.py), so this runs on every push here, every
+# day (to pick up docs changes in yasp), and on demand.
+name: pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  ZOLA_VERSION: "0.23.6"
+  ZOLA_SHA256: "7d77a4220a4f699cba2fc0e0c7859f780e887e269159ad4fab90e11ea16c906f"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: yasp-dev/yasp
+          path: yasp
+      - name: Zola, pinned and checked
+        run: |
+          curl -fsSL -o zola.tgz "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          echo "${ZOLA_SHA256}  zola.tgz" | sha256sum -c -
+          tar xzf zola.tgz
+      - name: Docs and changelog from yasp
+        run: python3 scripts/sync.py yasp
+      - name: Build
+        run: ./zola build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

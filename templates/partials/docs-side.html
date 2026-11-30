@@ -1,0 +1,17 @@
+{%- set docs = get_section(path="docs/_index.md") %}
+{%- set groups = ["Start here", "Guides", "Reference", "Running yasp", "Contributing"] %}
+<nav class="side" aria-label="Documentation">
+  <div class="search">
+    <label class="vh" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off" data-search="{{ get_url(path='search_index.en.json') }}">
+    <ol data-results></ol>
+  </div>
+  {%- for g in groups %}
+  <h4>{{ g }}</h4>
+  <ul>
+    {%- for p in docs.pages %}{% if p.extra.group == g %}
+    <li><a href="{{ p.permalink }}"{% if current_path == p.path %} aria-current="page"{% endif %}>{{ p.extra.short | default(value=p.title) }}</a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+  {%- endfor %}
+</nav>

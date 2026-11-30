@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="phead"><div class="wrap">
+  <p class="eyebrow">Compare</p>
+  <h1>{{ section.title }}</h1>
+  <p class="lead">{{ section.description }}</p>
+</div></header>
+<div class="wrap page-body">
+  <div class="prose">{{ section.content | safe }}</div>
+  <div class="cards">
+    {%- for p in section.pages %}
+    <a class="card" href="{{ p.permalink }}"><small>yasp vs</small><h3>{{ p.extra.them }}</h3><p>{{ p.description }}</p><span class="go">Read &rarr;</span></a>
+    {%- endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+{% block head %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"yasp","applicationCategory":"DeveloperApplication","operatingSystem":"Linux","description":"Self-hosted status pages and uptime monitoring in one Rust binary.","license":"https://www.apache.org/licenses/LICENSE-2.0","url":"{{ config.base_url }}","codeRepository":"{{ config.extra.repo }}","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+{% endblock %}
+{% block content %}
+{%- set img = get_url(path='img/shots') %}{% set yasp_data = load_data(path="data/yasp.toml") %}
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <a class="pill" href="{{ get_url(path='@/changelog.md') }}"><b>{{ yasp_data.version }}</b>A read-only live demo you can click through &rarr;</a>
+      <p class="eyebrow">Open-source status pages</p>
+      <h1>Downtime happens. <span>Silence is optional.</span></h1>
+      <p class="lead">yasp watches your services and keeps your users in the loop: uptime monitoring, a status page and incident updates in one Rust binary you host yourself.</p>
+      <div class="cta">
+        <a class="btn" href="{{ config.extra.demo }}">Try the live demo</a>
+        <a class="link" href="#install">Running in one command</a>
+      </div>
+      <div class="trust">
+        <div><b>29 MB</b>memory on our demo server</div>
+        <div><b>1 binary</b>no runtime, no queue</div>
+        <div><b>Apache-2.0</b>no paid edition</div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>status.example.com</span></div>
+        <div class="crop"><picture><source media="(prefers-color-scheme: dark)" srcset="{{ img }}/status-dark.png"><img src="{{ img }}/status-light.png" alt="A yasp status page: all systems operational, a scheduled maintenance, and components with 90-day uptime bars" width="1280" height="1500"></picture></div>
+      </div>
+      <div class="floating">
+        <div class="floating-head"><span class="dot live" aria-hidden="true"></span>Live from the demo<a href="{{ config.extra.demo }}">Open &nearr;</a></div>
+        <iframe src="{{ config.extra.demo }}/embed" title="The yasp demo's current status, live"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="how">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2>From a failed check to an informed user</h2>
+      <p class="sub">Most tools stop at "it's down". yasp is built for the ten minutes after: making sure it's really down, saying so in public, telling the people who care, and writing it up afterwards.</p>
+      <ul class="points">
+        <li><span><b>Checks from more than one place.</b> A failure counts once probes agree, so one bad network path doesn't page anyone.</span></li>
+        <li><span><b>Status follows the checks.</b> Monitors drive components, and components drive the page.</span></li>
+        <li><span><b>Incidents can write themselves.</b> Drafted for review, or published straight away.</span></li>
+      </ul>
+      <p class="more"><a class="link" href="{{ get_url(path='@/docs/how-it-works.md') }}">Read how it works</a></p>
+    </div>
+    <article class="incident" aria-label="An example incident">
+      <div class="incident-head"><h3>API partially unavailable</h3><span class="badge">Resolved</span></div>
+      <ol class="steps">
+        <li><time><b>14:02:10</b>Check fails</time><div><h4>api.example.com answers 503 from Frankfurt</h4><p>An HTTP check every 30 seconds. One failure alone changes nothing.</p><span class="tag">HTTP monitor</span></div></li>
+        <li><time><b>14:02:40</b>Confirmed</time><div><h4>Singapore and Virginia see it too</h4><p>So it's the API, not Frankfurt's network.</p><span class="tag">Multi-probe agreement</span></div></li>
+        <li><time><b>14:02:41</b>Status</time><div><h4>API shows Partial outage</h4><p>The monitor drives the component; the public page changes on its own.</p><span class="tag">Down as: partial outage</span></div></li>
+        <li><time><b>14:02:41</b>Incident</time><div><h4>"API partially unavailable" opens</h4><p>A draft for you to review, or published at once. Your choice, per component.</p><span class="tag">Automatic incident</span></div></li>
+        <li><time><b>14:03:11</b>Notified</time><div><h4>Subscribers and on-call hear about it</h4><p>Email, Slack, Teams, push or webhook, after a 30-second hold in case you want it back.</p><span class="tag">Hold before send</span></div></li>
+        <li><time><b>14:31:05</b>Resolved</time><div><h4>Checks pass for two minutes</h4><p>The incident resolves itself with an update, and reopens if it fails again within 30 minutes.</p><span class="tag">Auto-resolve</span></div></li>
+        <li><time><b>Next day</b>Postmortem</time><div><h4>What happened and what changes</h4><p>On the incident's own page, where your users already looked.</p><span class="tag">Postmortem</span></div></li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="product">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">The product</p>
+      <h2>A status page people trust, and a dashboard for whoever is on call</h2>
+      <p class="sub">Server-rendered and complete without JavaScript. Nine themes in light and dark, six languages, your own CSS. Several pages from one install, each with its own domain, components and subscribers.</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot wide"><picture><source media="(prefers-color-scheme: dark)" srcset="{{ img }}/dashboard-dark.png"><img src="{{ img }}/dashboard-light.png" alt="The yasp dashboard: monitors with sparklines, open incidents, components and probes" width="1440" height="900" loading="lazy"></picture><figcaption><b>Dashboard</b>Monitors, incidents, components and probes at a glance</figcaption></figure>
+      <figure class="shot tall"><div class="crop"><picture><source media="(prefers-color-scheme: dark)" srcset="{{ img }}/phone-dark.png"><img src="{{ img }}/phone-light.png" alt="A yasp status page on a phone" width="390" height="844" loading="lazy"></picture></div><figcaption><b>On a phone</b>The status page</figcaption></figure>
+      <figure class="shot half"><div class="crop"><picture><source media="(prefers-color-scheme: dark)" srcset="{{ img }}/status-dark.png"><img src="{{ img }}/status-light.png" alt="A yasp status page with 90-day uptime bars and a scheduled maintenance" width="1280" height="1500" loading="lazy"></picture></div><figcaption><b>Public page</b>90-day bars, maintenance, history</figcaption></figure>
+      <figure class="shot half"><picture><source media="(prefers-color-scheme: dark)" srcset="{{ img }}/monitor-dark.png"><img src="{{ img }}/monitor-light.png" alt="A yasp monitor page with uptime, percentiles and a response-time chart" width="1440" height="900" loading="lazy"></picture><figcaption><b>A monitor</b>Uptime, percentiles, response times</figcaption></figure>
+    </div>
+    <p style="margin-top:40px;text-align:center"><a class="btn ghost" href="{{ config.extra.demo }}/admin/login">Click through the real dashboard</a></p>
+  </div>
+</section>
+
+<section class="sec tint" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">What's in the box</p>
+      <h2>Everything from the first check to the postmortem</h2>
+    </div>
+    <div class="features">
+      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div><h3>Monitoring</h3><ul>
+        <li>HTTP(S), TCP, DNS, ping, TLS certificates</li>
+        <li>Postgres, MySQL, Redis, mail, processes</li>
+        <li>Cron heartbeats and domain expiry</li>
+        <li>Other companies' status pages</li>
+        <li><b>Test now</b> from any probe before saving</li>
+      </ul></div>
+      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h4"/></svg></div><h3>Status pages</h3><ul>
+        <li>Several pages, custom domains, automatic HTTPS</li>
+        <li>Private pages: SSO, email link, password, IP</li>
+        <li>RSS, iCal, badges, embeds, Statuspage-compatible API</li>
+        <li>A static copy on S3 that stays up when yasp doesn't</li>
+      </ul></div>
+      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3>Incidents</h3><ul>
+        <li>Timelines, templates, postmortems</li>
+        <li>Recurring maintenance windows</li>
+        <li>Subscribers by email, push, Slack, Teams, webhook</li>
+        <li>Hold before send, to take a mistake back</li>
+      </ul></div>
+      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.7 3.1 2.5 3.5 5.2"/></svg></div><h3>For teams</h3><ul>
+        <li>OIDC, SAML, email links; SCIM; roles</li>
+        <li>On-call rotations, escalation, 9 channels</li>
+        <li>Alerts in from Prometheus, Grafana, Datadog</li>
+        <li>REST API, Terraform, audit log, HA</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="probes">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Probes</p>
+      <h2>Check what's behind your firewall too</h2>
+      <p class="sub">The built-in probe checks from wherever yasp runs. <code>yasp-probe</code> is a small static binary for other regions, and for networks yasp can't see: a LAN, WireGuard, Tailscale or NetBird.</p>
+      <ul class="points">
+        <li><span><b>Outbound only.</b> No ports to open; it works behind NAT.</span></li>
+        <li><span><b>Safe by default.</b> Private addresses stay blocked until you allow them.</span></li>
+        <li><span><b>Errors that say why.</b> It tells you when a name only resolves inside your VPN.</span></li>
+      </ul>
+      <p class="more"><a class="link" href="{{ get_url(path='@/docs/probes.md') }}">Probes and private networks</a></p>
+    </div>
+    <div class="term" aria-label="Installing a probe">
+      <div class="term-head"><i></i><i></i><i></i><span>nas — ssh</span></div>
+<pre><span class="c">$</span> curl -fsSL https://status.example.com/probe/install.sh \
+    | sudo sh -s -- yasp_enr_9f2c…
+Downloading yasp-probe-x86_64-unknown-linux-musl {{ yasp_data.version }}...
+yasp-probe {{ yasp_data.version }} is running and enrolling with https://status.example.com.
+Logs: journalctl -u yasp-probe -f
+
+<span class="c">$</span> systemctl is-active yasp-probe
+<span class="g">active</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Compare</p>
+      <h2>Where yasp fits</h2>
+      <p class="sub">Uptime Kuma and Gatus are good monitors. Atlassian Statuspage is the hosted standard for telling customers. yasp does both jobs, on your own server.</p>
+    </div>
+    <div class="tbl" style="margin-top:44px">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col" class="us">yasp</th><th scope="col">Uptime Kuma</th><th scope="col">Gatus</th><th scope="col">Atlassian Statuspage</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Self-hosted</th><td class="us yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">Hosted only</td></tr>
+          <tr><th scope="row">Built-in monitoring</th><td class="us yes">12 types</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">Through integrations</td></tr>
+          <tr><th scope="row">Checks from several places</th><td class="us yes">Remote probes</td><td class="no">No</td><td class="no">No</td><td class="no">—</td></tr>
+          <tr><th scope="row">Incidents with updates</th><td class="us yes">Yes, and automatic</td><td class="part">A banner</td><td class="part">Announcements</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Subscribers</th><td class="us yes">Email, push, Slack, Teams, webhook</td><td class="no">No</td><td class="no">No</td><td class="yes">Email, SMS, Slack, Teams, webhook</td></tr>
+          <tr><th scope="row">Private pages</th><td class="us yes">SSO, email link, password, IP</td><td class="no">No</td><td class="part">Whole instance</td><td class="yes">Paid plans</td></tr>
+          <tr><th scope="row">Team sign-in</th><td class="us yes">OIDC, SAML, SCIM, roles</td><td class="no">One user</td><td class="part">OIDC</td><td class="yes">Atlassian accounts</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:22px;color:var(--mute);font-size:15px">Each comparison has its own page, including where the other tool is the better pick: <a href="{{ get_url(path='@/compare/uptime-kuma.md') }}">Uptime Kuma</a>, <a href="{{ get_url(path='@/compare/atlassian-statuspage.md') }}">Atlassian Statuspage</a>, <a href="{{ get_url(path='@/compare/gatus.md') }}">Gatus</a>, <a href="{{ get_url(path='@/compare/_index.md') }}">and more</a>.</p>
+  </div>
+</section>
+
+<section class="sec" id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Install</p>
+      <h2>Running in one command</h2>
+      <p class="sub">The same program three ways, with the same settings, so you can switch later. SQLite in a volume to start; point it at Postgres whenever you like.</p>
+    </div>
+    <div class="tabs">
+      <input type="radio" name="inst" id="t1" checked><input type="radio" name="inst" id="t2"><input type="radio" name="inst" id="t3">
+      <div class="tablist" role="presentation"><label for="t1">Docker</label><label for="t2">Binary</label><label for="t3">Compose</label></div>
+      <div class="panels">
+        <div class="panel p1"><div class="term"><pre><span class="c"># start it: SQLite and an encryption key in the volume, email sign-in on</span>
+docker run -d --name yasp -p 8080:8080 -v yasp-data:/data \
+  -e YASP_EMAIL_LOGIN__ENABLED=true {{ config.extra.docker_image }}
+
+<span class="c"># a one-time sign-in link for you</span>
+docker exec yasp yasp admin invite --email you@example.com --role admin</pre></div>
+          <p class="note">For production, generate the key yourself so it's stored apart from the data, and set your real address and sign-in. <a href="{{ get_url(path='@/docs/getting-started.md') }}">Getting started</a> walks through it.</p></div>
+        <div class="panel p2"><div class="term"><pre><span class="c"># a static binary for Linux on x86_64 or aarch64</span>
+curl -fLo yasp {{ config.extra.repo }}/releases/latest/download/yasp-$(uname -m)-unknown-linux-musl
+chmod +x yasp &amp;&amp; sudo mv yasp /usr/local/bin/
+yasp keys generate</pre></div>
+          <p class="note">Check it against <code>SHA256SUMS</code>, or verify the signatures and build provenance: <a href="{{ get_url(path='@/docs/verifying-releases.md') }}">verifying a release</a>. A systemd unit is in the repository.</p></div>
+        <div class="panel p3"><div class="term"><pre><span class="c"># deploy/compose in the repository</span>
+cp deploy/compose/.env.example .env      <span class="c"># paste your key</span>
+docker compose -f deploy/compose/sqlite.yml up -d</pre></div>
+          <p class="note">Includes an optional remote probe. For Postgres, set <code>YASP_DATABASE__URL</code>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="faq">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">Questions</p>
+      <h2>Before you ask</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is it really free? Will it stay open source?</summary><div><p>Yes. yasp is Apache-2.0: run it, change it, build on it. There is no paid edition and no feature held back for one.</p></div></details>
+      <details><summary>How is it different from Uptime Kuma?</summary><div><p>Uptime Kuma is a great monitor for one person. yasp adds what a team and its customers need: incidents with updates and postmortems, subscribers, several and private status pages, checks from several places, and sign-in with your identity provider. <a href="{{ get_url(path='@/compare/uptime-kuma.md') }}">The full comparison.</a></p></div></details>
+      <details><summary>Can I move from Atlassian Statuspage?</summary><div><p>Import your subscribers from Statuspage's CSV export, and anything that reads Statuspage's <code>/api/v2</code> JSON keeps working against yasp. <a href="{{ get_url(path='@/compare/atlassian-statuspage.md') }}">How to switch.</a></p></div></details>
+      <details><summary>What does it need to run?</summary><div><p>One Linux machine or container. On our demo server it uses about 29 MB of memory. SQLite is fine for most installs; use Postgres for high availability with a standby.</p></div></details>
+      <details><summary>Does the status page need JavaScript or cookies?</summary><div><p>No. Public pages are rendered on the server and complete without JavaScript, set no cookies and load nothing from third parties. View counts are anonymous.</p></div></details>
+      <details><summary>What happens when yasp itself is down?</summary><div><p>Keep a static copy of your status page in S3-compatible storage (AWS S3, Cloudflare R2, Backblaze B2, MinIO). It stays up when yasp doesn't. On Postgres, a standby takes over from a failed leader.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="box">
+      <h2>Be the first to say it's broken</h2>
+      <p>Your users will find out either way. yasp makes sure they hear it from you.</p>
+      <div class="cta">
+        <a class="btn" href="{{ get_url(path='@/docs/getting-started.md') }}">Get started</a>
+        <a class="btn ghost" href="{{ config.extra.demo }}">Try the live demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

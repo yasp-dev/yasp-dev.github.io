@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="sec" style="border:0"><div class="wrap">
+  <p class="eyebrow">404 · Major outage</p>
+  <h2>This page is down. Permanently.</h2>
+  <p class="sub">It doesn't exist, or it moved. The <a href="{{ get_url(path='@/docs/_index.md') }}">docs</a> and the <a href="{{ get_url(path='/') }}">home page</a> are operational.</p>
+</div></section>
+{% endblock %}

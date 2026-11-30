@@ -1,0 +1,9 @@
+public/
+zola
+zola.tgz
+yasp/
+# generated from the yasp repository by scripts/sync.py
+content/docs/*.md
+!content/docs/_index.md
+content/changelog.md
+data/yasp.toml

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body_class %} class="wide"{% endblock %}
+{% block content %}
+<div class="wrap docs">
+  {% include "partials/docs-side.html" %}
+  <article>
+    <div class="doc-title">
+      <p class="crumbs"><a href="{{ get_url(path='@/docs/_index.md') }}">Docs</a> / {{ page.extra.group }}</p>
+      <h1 style="margin-top:12px">{{ page.title }}</h1>
+    </div>
+    <div class="prose" style="margin-top:24px">{{ page.content | safe }}</div>
+    <nav class="pager" aria-label="More docs">
+      {%- if page.lower %}<a href="{{ page.lower.permalink }}"><small>Previous</small><b>{{ page.lower.extra.short | default(value=page.lower.title) }}</b></a>{% endif %}
+      {%- if page.higher %}<a class="next" href="{{ page.higher.permalink }}"><small>Next</small><b>{{ page.higher.extra.short | default(value=page.higher.title) }}</b></a>{% endif %}
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    {%- if page.toc | length > 0 %}
+    <h4>On this page</h4>
+    <ul>
+      {%- for h in page.toc %}
+      <li><a href="#{{ h.id }}">{{ h.title }}</a>
+        {%- if h.children | length > 0 and h.children | length < 9 %}<ul>{% for c in h.children %}<li><a href="#{{ c.id }}">{{ c.title }}</a></li>{% endfor %}</ul>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <a class="edit" href="{{ page.extra.source }}">Edit on GitHub &nearr;</a>
+  </aside>
+</div>
+{% endblock %}

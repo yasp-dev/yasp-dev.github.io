@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body_class %} class="wide"{% endblock %}
+{% block content %}
+<div class="wrap docs index">
+  {% include "partials/docs-side.html" %}
+  <article>
+    <div class="doc-title">
+      <p class="eyebrow">Documentation</p>
+      <h1>{{ section.title }}</h1>
+      <p>{{ section.description }}</p>
+    </div>
+    <div class="prose" style="margin-top:28px">{{ section.content | safe }}</div>
+    {%- set groups = ["Start here", "Guides", "Reference", "Running yasp", "Contributing"] %}
+    {%- for g in groups %}
+    <h2 class="group-title">{{ g }}</h2>
+    <div class="cards" style="margin-top:20px">
+      {%- for p in section.pages %}{% if p.extra.group == g %}
+      <a class="card" href="{{ p.permalink }}"><h3>{{ p.extra.short | default(value=p.title) }}</h3><p>{{ p.description }}</p><span class="go">Read &rarr;</span></a>
+      {%- endif %}{% endfor %}
+    </div>
+    {%- endfor %}
+  </article>
+</div>
+{% endblock %}

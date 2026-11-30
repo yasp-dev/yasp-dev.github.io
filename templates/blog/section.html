@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="phead"><div class="wrap">
+  <p class="eyebrow">Blog</p>
+  <h1>{{ section.title }}</h1>
+  <p class="lead">{{ section.description }} <a href="{{ get_url(path='blog/atom.xml') }}">Feed</a>.</p>
+</div></header>
+<div class="wrap page-body">
+  <div class="cards">
+    {%- for p in section.pages %}
+    <a class="card" href="{{ p.permalink }}"><small>{{ p.date | date(format="%-d %B %Y") }} · {{ p.reading_time }} min read</small><h3>{{ p.title }}</h3><p>{{ p.description }}</p><span class="go">Read &rarr;</span></a>
+    {%- endfor %}
+  </div>
+</div>
+{% endblock %}

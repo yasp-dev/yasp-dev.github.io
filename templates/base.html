@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{%- set yasp_data = load_data(path="data/yasp.toml") %}{% set version = yasp_data.version %}
+{%- block meta %}
+{%- set t = config.title %}{% set d = config.description %}
+{%- if page %}{% set t = page.title ~ " · yasp" %}{% if page.description %}{% set d = page.description %}{% endif %}
+{%- elif section and section.path != "/" %}{% set t = section.title ~ " · yasp" %}{% if section.description %}{% set d = section.description %}{% endif %}{% endif %}
+<title>{{ t }}</title>
+<meta name="description" content="{{ d }}">
+<link rel="canonical" href="{{ current_url | safe }}">
+<meta property="og:title" content="{{ t }}">
+<meta property="og:description" content="{{ d }}">
+<meta property="og:url" content="{{ current_url | safe }}">
+<meta property="og:type" content="{% if page %}article{% else %}website{% endif %}">
+<meta property="og:image" content="{{ get_url(path='img/og.png') }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- endblock %}
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ get_url(path='img/favicon-operational.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ get_url(path='fonts/plex-sans-600.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ get_url(path='css/site.css', cachebust=true) }}">
+<link rel="stylesheet" href="{{ get_url(path='giallo-light.css') }}" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="{{ get_url(path='giallo-dark.css') }}" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/atom+xml" title="yasp blog" href="{{ get_url(path='blog/atom.xml') }}">
+{%- block head %}{% endblock %}
+<script src="{{ get_url(path='js/site.js', cachebust=true) }}" defer></script>
+</head>
+<body{% block body_class %}{% endblock %}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{{ get_url(path='/') }}" aria-label="yasp home"><img class="lt" src="{{ get_url(path='img/yasp-light.svg') }}" alt="YASP" width="91" height="22"><img class="dk" src="{{ get_url(path='img/yasp-dark.svg') }}" alt="" width="91" height="22"></a>
+    <nav id="nav" aria-label="Main">
+      {%- set here = current_path | default(value="/") %}
+      <a href="{{ get_url(path='@/docs/_index.md') }}"{% if "/docs/" in here %} aria-current="page"{% endif %}>Docs</a>
+      <a href="{{ get_url(path='@/compare/_index.md') }}"{% if "/compare/" in here %} aria-current="page"{% endif %}>Compare</a>
+      <a href="{{ get_url(path='@/blog/_index.md') }}"{% if "/blog/" in here %} aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ get_url(path='@/changelog.md') }}"{% if "/changelog/" in here %} aria-current="page"{% endif %}>Changelog</a>
+      <a class="gh" href="{{ config.extra.repo }}"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      <a class="btn sm" href="{{ config.extra.demo }}">Live demo</a>
+    </nav>
+    <button class="btn sm ghost menu" type="button" aria-controls="nav" aria-expanded="false" data-menu>Menu</button>
+  </div>
+</header>
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="about">
+        <img class="lt" src="{{ get_url(path='img/yasp-light.svg') }}" alt="YASP" width="91" height="22"><img class="dk" src="{{ get_url(path='img/yasp-dark.svg') }}" alt="" width="91" height="22">
+        <p>Status pages and uptime monitoring you host yourself. Open source under the Apache License 2.0.</p>
+      </div>
+      <div><h4>Product</h4><ul>
+        <li><a href="{{ config.extra.demo }}">Live demo</a></li>
+        <li><a href="{{ get_url(path='@/docs/getting-started.md') }}">Install</a></li>
+        <li><a href="{{ get_url(path='@/changelog.md') }}">Changelog</a></li>
+        <li><a href="{{ config.extra.repo }}/releases">Releases</a></li>
+      </ul></div>
+      <div><h4>Docs</h4><ul>
+        <li><a href="{{ get_url(path='@/docs/how-it-works.md') }}">How it works</a></li>
+        <li><a href="{{ get_url(path='@/docs/configuration.md') }}">Configuration</a></li>
+        <li><a href="{{ get_url(path='@/docs/api.md') }}">API</a></li>
+        <li><a href="{{ get_url(path='@/docs/building.md') }}">Building from source</a></li>
+      </ul></div>
+      <div><h4>Compare</h4><ul>
+        <li><a href="{{ get_url(path='@/compare/uptime-kuma.md') }}">vs Uptime Kuma</a></li>
+        <li><a href="{{ get_url(path='@/compare/atlassian-statuspage.md') }}">vs Atlassian Statuspage</a></li>
+        <li><a href="{{ get_url(path='@/compare/gatus.md') }}">vs Gatus</a></li>
+        <li><a href="{{ get_url(path='@/compare/_index.md') }}">All comparisons</a></li>
+      </ul></div>
+      <div><h4>Community</h4><ul>
+        <li><a href="{{ config.extra.repo }}">GitHub</a></li>
+        <li><a href="{{ config.extra.repo }}/issues">Issues</a></li>
+        <li><a href="{{ config.extra.repo }}/blob/main/CONTRIBUTING.md">Contributing</a></li>
+        <li><a href="{{ config.extra.repo }}/blob/main/SECURITY.md">Security</a></li>
+        <li><a href="{{ get_url(path='blog/atom.xml') }}">Blog feed</a></li>
+      </ul></div>
+    </div>
+    <div class="legal"><span>yasp {{ version }}</span><span>Apache-2.0</span><span>No cookies or tracking on this site.</span></div>
+  </div>
+</footer>
+</body>
+</html>

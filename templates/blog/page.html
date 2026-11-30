@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block head %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | json_encode | safe }},"description":{{ page.description | json_encode | safe }},"datePublished":"{{ page.date }}","url":"{{ page.permalink }}","publisher":{"@type":"Organization","name":"yasp"}}</script>
+{% endblock %}
+{% block content %}
+<header class="phead"><div class="wrap">
+  <p class="crumbs"><a href="{{ get_url(path='@/blog/_index.md') }}">Blog</a></p>
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.description }}</p>
+  <p class="meta"><time datetime="{{ page.date }}">{{ page.date | date(format="%-d %B %Y") }}</time> · {{ page.reading_time }} min read</p>
+</div></header>
+<div class="wrap page-body">
+  <div class="prose">{{ page.content | safe }}</div>
+  <div class="note-box" style="max-width:46em;margin-top:56px"><h2>Try yasp</h2><p>Click through the <a href="{{ config.extra.demo }}">read-only live demo</a>, or <a href="{{ get_url(path='@/docs/getting-started.md') }}">install it</a> in a few minutes.</p></div>
+</div>
+{% endblock %}
