@@ -177,12 +177,23 @@ def sync_changelog(repo: Path, site: Path) -> None:
 
 
 def sync_version(repo: Path, site: Path) -> None:
-    m = re.search(r'^version\s*=\s*"([^"]+)"', (repo / "Cargo.toml").read_text(encoding="utf-8"), re.M)
-    if not m:
-        sys.exit("no version in Cargo.toml")
+    """The newest release: the highest vX.Y.Z tag (pre-releases left out), so the site never
+    names a version that's still building. Cargo.toml if the checkout has no tags."""
+    import subprocess
+
+    tags = subprocess.run(
+        ["git", "-C", str(repo), "tag", "--list", "v*", "--sort=-v:refname"],
+        capture_output=True, text=True, check=False,
+    ).stdout.split()
+    version = next((t[1:] for t in tags if re.fullmatch(r"v\d+\.\d+\.\d+", t)), None)
+    if version is None:
+        m = re.search(r'^version\s*=\s*"([^"]+)"', (repo / "Cargo.toml").read_text(encoding="utf-8"), re.M)
+        if not m:
+            sys.exit("no release tag and no version in Cargo.toml")
+        version = m.group(1)
     (site / "data").mkdir(exist_ok=True)
-    (site / "data" / "yasp.toml").write_text(f'version = "{m.group(1)}"\n', encoding="utf-8")
-    print(f"version: {m.group(1)}")
+    (site / "data" / "yasp.toml").write_text(f'version = "{version}"\n', encoding="utf-8")
+    print(f"version: {version}")
 
 
 if __name__ == "__main__":
